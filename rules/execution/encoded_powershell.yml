@@ -1,0 +1,27 @@
+title: PowerShell with a hidden (encoded) command
+id: 67f9096d-198d-53ce-be0f-2148b175e2d7
+name: encoded_powershell
+status: test
+description: PowerShell starts with a command written in Base64, so that nobody can read it at first sight.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.execution
+    - attack.stealth
+    - attack.t1059.001
+    - attack.t1027.010
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    powershell:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    encoded:
+        CommandLine|re|i: '\s[-/]e(c|n|nc|nco|ncod|ncode|ncoded|ncodedc|ncodedco|ncodedcom|ncodedcomm|ncodedcomma|ncodedcomman|ncodedcommand)?\s+[''"]?[A-Za-z0-9+/=]{20,}'
+    condition: powershell and encoded
+falsepositives:
+    - Deployment and management tools
+level: medium
+response: Decode the Base64 text (UTF-16) to read the command, then look at the program that started it.

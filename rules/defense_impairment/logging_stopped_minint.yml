@@ -1,0 +1,21 @@
+title: Event logging stopped with the MiniNt key
+id: 641f993e-f27e-5d7f-abfb-55df03b1e02f
+name: logging_stopped_minint
+status: test
+description: This registry key makes Windows believe that it runs from an installation disk. The Security log then stops, without any message.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.defense-impairment
+    - attack.t1685.001
+logsource:
+    product: windows
+    category: registry_add
+detection:
+    selection:
+        TargetObject|endswith: '\Control\MiniNt'
+    condition: selection
+falsepositives:
+    - None expected
+level: high
+response: Delete the key and restart. Consider that everything after this moment is missing from the logs.

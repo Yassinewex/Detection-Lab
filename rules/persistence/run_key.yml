@@ -1,0 +1,34 @@
+title: Program started at each sign-in (Run key)
+id: 3d5f615b-2e6d-57df-a925-17775cb125e9
+name: run_key
+status: test
+description: A registry value was added to start a script, or a file from a user folder, at each sign-in.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    key:
+        TargetObject|contains:
+            - '\Microsoft\Windows\CurrentVersion\Run\'
+            - '\Microsoft\Windows\CurrentVersion\RunOnce\'
+    value:
+        Details|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd.exe'
+            - 'wscript'
+            - 'mshta'
+            - 'rundll32'
+            - '\Temp\'
+            - '\Users\Public\'
+            - '\Downloads\'
+    condition: key and value
+falsepositives:
+    - Some applications installed for one user
+level: medium
+response: Delete the value and keep the file it starts for analysis.

@@ -1,0 +1,26 @@
+title: Excel or Word started by another program (DCOM)
+id: 941b12e9-fa56-5006-b754-4c006457e837
+name: office_started_remotely
+status: test
+description: Office was started by the DCOM service instead of a person. This is a way to run a macro on another computer.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.lateral-movement
+    - attack.t1021.003
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        ParentImage|endswith: '\svchost.exe'
+        Image|endswith:
+            - '\excel.exe'
+            - '\winword.exe'
+            - '\outlook.exe'
+        CommandLine|contains: 'embedding'
+    condition: selection
+falsepositives:
+    - Business software that creates Excel files
+level: medium
+response: Look for a network sign-in (event 4624, type 3) just before, and for what Office started next.

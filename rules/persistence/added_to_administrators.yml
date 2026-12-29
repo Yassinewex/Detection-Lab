@@ -1,0 +1,30 @@
+title: Account added to the administrators
+id: 08e5251f-2e21-5b88-9fc5-ae819e143e27
+name: added_to_administrators
+status: test
+description: An account became a member of the local Administrators group or of Domain Admins.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098.007
+logsource:
+    product: windows
+    service: security
+detection:
+    local_group:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    domain_group:
+        EventID:
+            - 4728
+            - 4756
+        TargetSid|endswith:
+            - '-512'
+            - '-519'
+    condition: local_group or domain_group
+falsepositives:
+    - A planned change of rights
+level: high
+response: Remove the account from the group if the change was not planned, then look at what it did.

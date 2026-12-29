@@ -1,0 +1,30 @@
+title: Kerberos traffic from an unusual program
+id: 34a8d086-d376-58bb-bf09-eca28a45f361
+name: kerberos_from_unusual_program
+status: test
+description: A program talks to the Kerberos service directly. Normally only Windows itself (lsass.exe) does it. Tools that steal or forge tickets do it too.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.lateral-movement
+    - attack.t1558
+    - attack.t1550.003
+logsource:
+    product: windows
+    category: network_connection
+detection:
+    selection:
+        DestinationPort: 88
+        Initiated: 'true'
+    filter_windows:
+        Image|endswith: '\lsass.exe'
+    filter_unknown:
+        Image:
+            - System
+            - '<unknown process>'
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - Java applications and some browsers that sign in to a domain
+level: high
+response: Find where the program comes from. Sign the account out everywhere and change its password.

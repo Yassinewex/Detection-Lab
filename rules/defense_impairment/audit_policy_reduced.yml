@@ -1,0 +1,38 @@
+title: Recording of events reduced
+id: d07129e8-4e46-5f5d-a390-79390d43fa46
+name: audit_policy_reduced
+status: test
+description: A command turns off a part of the audit policy, or moves or turns off an event log.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.defense-impairment
+    - attack.t1685.001
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    auditpol:
+        Image|endswith: '\auditpol.exe'
+    auditpol_action:
+        CommandLine|contains:
+            - 'disable'
+            - '/clear'
+            - '/remove'
+            - '/restore'
+    wevtutil:
+        Image|endswith: '\wevtutil.exe'
+        CommandLine|contains:
+            - ' sl '
+            - ' set-log '
+    wevtutil_action:
+        CommandLine|contains:
+            - '/e:false'
+            - '/enabled:false'
+            - '/lfn'
+            - '/logfilename'
+    condition: (auditpol and auditpol_action) or (wevtutil and wevtutil_action)
+falsepositives:
+    - A planned change of the audit policy
+level: high
+response: Put the audit policy back, then look at what the account did since the change.

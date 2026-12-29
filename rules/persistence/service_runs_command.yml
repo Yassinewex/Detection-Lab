@@ -1,0 +1,39 @@
+title: New service that runs a command
+id: 8167e3d6-9f24-5899-97cb-352df46d9402
+name: service_runs_command
+status: test
+description: A new Windows service starts a command line instead of a normal program. PsExec-like tools do this to run commands on other computers.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1543.003
+    - attack.t1569.002
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+    command:
+        ImagePath|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd.exe'
+            - '%COMSPEC%'
+            - 'rundll32'
+            - 'mshta'
+            - '\ADMIN$\'
+            - '\Temp\'
+            - '\Users\'
+            - '\ProgramData\'
+    root_folder:
+        ImagePath|re: '^"?[A-Za-z]:\\[^\\]+\.exe'
+    condition: selection and (command or root_folder)
+falsepositives:
+    - Some installers
+level: high
+response: Stop and delete the service. If it came from another computer, that computer is compromised too.

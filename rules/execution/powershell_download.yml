@@ -1,0 +1,35 @@
+title: PowerShell downloads code and runs it
+id: 812fd175-43cb-51ee-bb38-d47ee37ca325
+name: powershell_download
+status: test
+description: A script takes code from the network and runs it directly in memory, without saving a file.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.execution
+    - attack.command-and-control
+    - attack.t1059.001
+    - attack.t1105
+logsource:
+    product: windows
+    category: ps_script
+detection:
+    download:
+        ScriptBlockText|contains:
+            - 'DownloadString'
+            - 'DownloadData'
+            - 'Invoke-WebRequest'
+            - 'Invoke-RestMethod'
+    run:
+        ScriptBlockText|contains:
+            - 'IEX('
+            - 'IEX ('
+            - 'Invoke-Expression'
+            - '| IEX'
+            - '|IEX'
+            - 'FromBase64String'
+    condition: download and run
+falsepositives:
+    - Installers such as Chocolatey
+level: high
+response: Get the code from the same address in a safe place, or from event 4104, and look for what it did next.

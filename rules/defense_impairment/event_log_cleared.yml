@@ -1,0 +1,22 @@
+title: Event log cleared
+id: fa9ea318-e7eb-5a5f-b4dd-630c407e8f6f
+name: event_log_cleared
+status: test
+description: Someone erased a Windows event log, often to hide what they did.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.defense-impairment
+    - attack.t1685.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+        Provider_Name: 'Microsoft-Windows-Eventlog'
+    condition: selection
+falsepositives:
+    - A maintenance script
+level: high
+response: Use the copy of the events kept in the SIEM. Find who was signed in at that time.

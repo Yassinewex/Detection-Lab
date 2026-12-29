@@ -1,0 +1,29 @@
+title: Folder hidden from the antivirus
+id: 42348434-71ea-5957-88b6-ced458347a79
+name: defender_exclusion
+status: test
+description: A command tells Microsoft Defender to ignore a folder or a program, or turns its protection off.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: windows
+    category: ps_script
+detection:
+    command:
+        ScriptBlockText|contains:
+            - 'Add-MpPreference'
+            - 'Set-MpPreference'
+    setting:
+        ScriptBlockText|contains:
+            - '-Exclusion'
+            - '-DisableRealtimeMonitoring'
+            - '-DisableIOAVProtection'
+            - '-DisableScriptScanning'
+    condition: command and setting
+falsepositives:
+    - Installation of a database or a backup tool
+level: high
+response: Remove the exclusion and scan the folder.

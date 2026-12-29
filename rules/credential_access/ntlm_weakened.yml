@@ -1,0 +1,30 @@
+title: Password protection of the network weakened
+id: ce9e48a0-dd4f-5639-8556-ece2268a9c76
+name: ntlm_weakened
+status: test
+description: A registry value now allows old NTLM answers, which are easy to break. An attacker can then get a password without touching LSASS.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1003
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    level:
+        TargetObject|endswith: '\Control\Lsa\LmCompatibilityLevel'
+        Details|contains:
+            - '0x00000000'
+            - '0x00000001'
+            - '0x00000002'
+    minimum:
+        TargetObject|endswith:
+            - '\Lsa\MSV1_0\NtlmMinClientSec'
+            - '\Lsa\MSV1_0\RestrictSendingNTLMTraffic'
+        Details|contains: '0x00000000'
+    condition: 1 of them
+falsepositives:
+    - Compatibility with a very old device
+level: high
+response: Put the value back (5 for LmCompatibilityLevel) and change the passwords of the accounts signed in at that time.

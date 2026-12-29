@@ -1,0 +1,40 @@
+title: LSASS opened by an unknown program (Security log)
+id: aee30ed0-cb7f-5b42-8f3e-cf90a4304288
+name: lsass_handle
+status: test
+description: A program outside the usual folders opens LSASS, the process that keeps passwords in memory. This works without Sysmon.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4656
+        ObjectType: 'Process'
+        ObjectName|endswith: '\lsass.exe'
+        AccessMask:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x43a'
+            - '0x1f0fff'
+            - '0x1f1fff'
+            - '0x1f2fff'
+            - '0x1f3fff'
+            - '0x1fffff'
+    filter_installed:
+        ProcessName|startswith:
+            - 'C:\Windows\System32\'
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
+            - 'C:\ProgramData\Microsoft\Windows Defender\'
+    condition: selection and not filter_installed
+falsepositives:
+    - Antivirus or monitoring agents installed in an unusual folder
+level: high
+response: Isolate the computer. Change the passwords of every account that was signed in on it.

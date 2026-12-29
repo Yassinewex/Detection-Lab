@@ -1,0 +1,46 @@
+title: Trusted Windows tool runs an unknown file
+id: 4e03b4e9-d01f-53b4-94aa-8fd9166c2a64
+name: trusted_tool_runs_file
+status: test
+description: InstallUtil, CMSTP, the control panel, MSBuild or Register-CimProvider is used to run a file. The program is signed by Microsoft, so simple filters let it pass.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.stealth
+    - attack.t1218.002
+    - attack.t1218.003
+    - attack.t1218.004
+    - attack.t1127.001
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    installutil:
+        Image|endswith: '\InstallUtil.exe'
+        CommandLine|contains:
+            - '/logfile='
+            - '/U'
+    cmstp:
+        Image|endswith: '\cmstp.exe'
+        CommandLine|contains: '.inf'
+    control_panel:
+        Image|endswith:
+            - '\control.exe'
+            - '\rundll32.exe'
+        CommandLine|contains: '.cpl'
+    msbuild:
+        Image|endswith: '\MSBuild.exe'
+    wmi_provider:
+        Image|endswith: '\Register-CimProvider.exe'
+        CommandLine|contains: '-path'
+    user_folder:
+        CommandLine|contains:
+            - '\Users\'
+            - '\Temp\'
+            - '\ProgramData\'
+    condition: installutil or cmstp or wmi_provider or ((control_panel or msbuild) and user_folder)
+falsepositives:
+    - Developers who build in their own folder
+    - Installation of a VPN profile
+level: high
+response: Keep the file named in the command line for analysis, and find who put it there.

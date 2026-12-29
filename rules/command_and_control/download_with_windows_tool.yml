@@ -1,0 +1,31 @@
+title: File downloaded with a Windows tool
+id: 6fb2f2c0-345c-5901-8039-afc59e65bc69
+name: download_with_windows_tool
+status: test
+description: certutil or bitsadmin downloads a file. They are made for certificates and updates, not for this.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.command-and-control
+    - attack.stealth
+    - attack.t1105
+    - attack.t1197
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    certutil:
+        Image|endswith: '\certutil.exe'
+        CommandLine|contains:
+            - 'urlcache'
+            - 'verifyctl'
+    bitsadmin:
+        Image|endswith: '\bitsadmin.exe'
+        CommandLine|contains:
+            - '/transfer'
+            - '/addfile'
+    condition: 1 of them
+falsepositives:
+    - Old administration scripts
+level: high
+response: Get the address and the file name from the command line. Block the address and check the file.

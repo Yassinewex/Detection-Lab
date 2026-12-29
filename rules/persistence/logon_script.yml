@@ -1,0 +1,21 @@
+title: Script added to the user's sign-in
+id: 57be53a8-b942-5acd-a3ed-af7b7ff289d7
+name: logon_script
+status: test
+description: A registry value starts a script each time the user signs in. Almost nobody uses this value today.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.t1037.001
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection:
+        TargetObject|endswith: '\Environment\UserInitMprLogonScript'
+    condition: selection
+falsepositives:
+    - Very old sign-in scripts
+level: high
+response: Read the script, then delete the value.

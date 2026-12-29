@@ -1,0 +1,40 @@
+title: Windows tool used to run outside code
+id: 81846b9e-c0ed-59c6-8c5e-c4f5f6a908a4
+name: windows_tool_runs_remote_code
+status: test
+description: A program that comes with Windows (mshta, regsvr32, wmic) is given a web address or a script. It is trusted, so it passes simple filters.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.stealth
+    - attack.t1218.005
+    - attack.t1218.010
+    - attack.t1220
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    mshta:
+        Image|endswith: '\mshta.exe'
+        CommandLine|contains:
+            - 'http:'
+            - 'https:'
+            - 'javascript:'
+            - 'vbscript:'
+            - '.hta'
+    regsvr32:
+        Image|endswith: '\regsvr32.exe'
+        CommandLine|contains: 'scrobj'
+    wmic:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains: 'format:'
+    wmic_source:
+        CommandLine|contains:
+            - 'http:'
+            - 'https:'
+            - '.xsl'
+    condition: mshta or regsvr32 or (wmic and wmic_source)
+falsepositives:
+    - Very old internal applications
+level: high
+response: Read the address in the command line, block it, and look at what the tool started.

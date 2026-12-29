@@ -1,0 +1,21 @@
+title: New local account
+id: b429a2aa-7a7b-55bb-97f4-7fae08409517
+name: new_local_account
+status: test
+description: A user account was created on this computer.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+falsepositives:
+    - An administrator who creates an account
+level: medium
+response: Ask the administrator named in the event. Disable the account if nobody knows it.

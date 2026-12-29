@@ -1,0 +1,45 @@
+title: Failed sign-in
+id: 99b5595c-2cf8-5208-ade0-186000c801a4
+name: brute_force
+status: test
+description: One failed sign-in. Used by the rule below, which counts them.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+falsepositives:
+    - A user who mistypes a password
+level: low
+response: None for a single event.
+---
+title: Password guessing on one account
+id: 56f9a407-c13b-5f1a-a319-4e4b40adc3df
+name: brute_force_burst
+status: test
+description: Many wrong passwords for the same account in a few minutes.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+correlation:
+    type: event_count
+    rules:
+        - brute_force
+    group-by:
+        - TargetUserName
+    timespan: 5m
+    condition:
+        gte: 6
+falsepositives:
+    - A service that still uses an old password
+level: medium
+response: Check where the attempts come from and whether one of them worked (event 4624). Block the address and change the password if it did.

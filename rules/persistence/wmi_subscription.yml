@@ -1,0 +1,24 @@
+title: Hidden task in WMI
+id: 6f7fb26a-c094-51cf-a126-a2b1ab9222b7
+name: wmi_subscription
+status: test
+description: WMI was told to start something each time a given event happens. It is a discreet way to stay on a computer.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1546.003
+logsource:
+    product: windows
+    category: wmi_event
+detection:
+    selection:
+        EventID: 21
+    filter_windows:
+        Consumer|contains: 'SCM Event Log Consumer'
+    condition: selection and not filter_windows
+falsepositives:
+    - Some hardware monitoring tools
+level: high
+response: List the filters and consumers in root\\subscription, then delete the ones nobody knows.

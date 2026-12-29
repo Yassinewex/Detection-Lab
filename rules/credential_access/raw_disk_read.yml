@@ -1,0 +1,25 @@
+title: Disk read directly by PowerShell
+id: f529f436-e72c-5793-986b-85a88ef51846
+name: raw_disk_read
+status: test
+description: PowerShell reads the disk without going through files. This copies files that Windows keeps locked, such as the password database of a domain.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.stealth
+    - attack.t1003.003
+    - attack.t1006
+logsource:
+    product: windows
+    category: raw_access_thread
+detection:
+    selection:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: selection
+falsepositives:
+    - Disk repair scripts
+level: high
+response: Consider every password of the domain as known if this is a domain controller.

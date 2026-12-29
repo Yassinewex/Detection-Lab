@@ -1,0 +1,39 @@
+title: Document or script file starts a command line
+id: fd9f7cc9-013a-5986-8f71-ac5a8ba13e37
+name: document_or_script_starts_shell
+status: test
+description: Word, Excel, Outlook or a script file starts PowerShell or cmd. This is what a bad attachment does when someone opens it.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.initial-access
+    - attack.execution
+    - attack.t1566.001
+    - attack.t1204.002
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    parent:
+        ParentImage|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+            - '\outlook.exe'
+            - '\onenote.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\hh.exe'
+    child:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\cmd.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+    condition: parent and child
+falsepositives:
+    - Sign-in scripts and old business macros
+level: high
+response: Isolate the computer, find the email that brought the file and delete it from the other mailboxes.

@@ -1,0 +1,36 @@
+title: Code injected into another program
+id: 9f8c148a-eee8-5ed1-ab06-f2411a95d374
+name: code_injected
+status: test
+description: A program starts a thread inside another one, to hide behind a trusted name.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.stealth
+    - attack.privilege-escalation
+    - attack.t1055
+logsource:
+    product: windows
+    category: create_remote_thread
+detection:
+    source:
+        SourceImage|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\rundll32.exe'
+            - '\mavinject.exe'
+            - '\wuauclt.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\msbuild.exe'
+    user_folder:
+        SourceImage|contains:
+            - '\Users\'
+            - '\Temp\'
+            - '\ProgramData\'
+    condition: source or user_folder
+falsepositives:
+    - Debuggers and screen readers
+level: high
+response: Keep a copy of the memory of the target program, then isolate the computer.

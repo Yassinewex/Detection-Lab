@@ -1,0 +1,29 @@
+title: Event logging turned off
+id: d55f537c-922f-540c-82db-a7de400a7833
+name: logging_disabled
+status: test
+description: The event log service was disabled, or a registry value that stops the recording was written.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.defense-impairment
+    - attack.t1685.001
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    service_disabled:
+        TargetObject|endswith: '\Services\EventLog\Start'
+        Details|contains:
+            - '0x00000004'
+            - '0x00000003'
+    minint:
+        TargetObject|contains: '\Control\MiniNt'
+    command_line_off:
+        TargetObject|endswith: '\Audit\ProcessCreationIncludeCmdLine_Enabled'
+        Details|contains: '0x00000000'
+    condition: 1 of them
+falsepositives:
+    - None expected
+level: high
+response: Turn logging on again. Consider that everything after this moment is missing from the logs.

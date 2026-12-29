@@ -1,0 +1,43 @@
+title: Memory of LSASS read by another program
+id: dc44c95d-2d4a-5365-ad50-088ce97a9f06
+name: lsass_memory_access
+status: test
+description: A program opens LSASS, the process that keeps passwords in memory, with the right to read it.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    product: windows
+    category: process_access
+detection:
+    selection:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x1f0fff'
+            - '0x1f1fff'
+            - '0x1f2fff'
+            - '0x1f3fff'
+            - '0x1fffff'
+    filter_system:
+        SourceImage|startswith:
+            - 'C:\Windows\System32\'
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
+            - 'C:\ProgramData\Microsoft\Windows Defender\'
+    tools:
+        SourceImage|endswith:
+            - '\rundll32.exe'
+            - '\powershell.exe'
+            - '\taskmgr.exe'
+            - '\cmd.exe'
+    condition: selection and (tools or not filter_system)
+falsepositives:
+    - Antivirus or monitoring agents installed in an unusual folder
+level: high
+response: Isolate the computer. Change the passwords of every account that was signed in on it.

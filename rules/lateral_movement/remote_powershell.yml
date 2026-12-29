@@ -1,0 +1,25 @@
+title: PowerShell session opened from another computer
+id: 07dbcb42-9b6c-5543-a21c-06a7a2a4d2f1
+name: remote_powershell
+status: test
+description: A PowerShell session was opened from the network (WinRM), or a command runs inside one.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.lateral-movement
+    - attack.t1021.006
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: '\wsmprovhost.exe'
+    child:
+        ParentImage|endswith: '\wsmprovhost.exe'
+    filter_console:
+        Image|endswith: '\conhost.exe'
+    condition: selection or (child and not filter_console)
+falsepositives:
+    - Remote administration by the IT team
+level: medium
+response: Check that the source computer and the account belong to the IT team.

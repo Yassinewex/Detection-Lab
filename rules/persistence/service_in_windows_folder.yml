@@ -1,0 +1,37 @@
+title: New service with a program copied into the Windows folder
+id: 7c39138c-8f5b-5b73-9e1b-93a06dc58f04
+name: service_in_windows_folder
+status: test
+description: A new service runs a single program placed directly in the Windows or System32 folder. PsExec and similar tools copy their program there.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.lateral-movement
+    - attack.t1543.003
+    - attack.t1569.002
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+        ImagePath|re: '(?i)^"?([A-Z]:\\Windows|%SystemRoot%|%windir%)\\(System32\\)?[^\\ ]+\.exe'
+    filter_windows:
+        ImagePath|contains:
+            - '\svchost.exe'
+            - '\msiexec.exe'
+            - '\lsass.exe'
+            - '\spoolsv.exe'
+            - '\dllhost.exe'
+            - '\SearchIndexer.exe'
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\rundll32.exe'
+    condition: selection and not filter_windows
+falsepositives:
+    - Sysmon and other administration tools
+level: medium
+response: Ask who installed it. If nobody did, keep the program for analysis, delete the service and look for the computer it came from.

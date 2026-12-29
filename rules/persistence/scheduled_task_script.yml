@@ -1,0 +1,35 @@
+title: Scheduled task that runs a script
+id: a41f78e1-0a2c-5692-ae14-4afa8e4dcf47
+name: scheduled_task_script
+status: test
+description: A task was created to run a script or a file from a folder where any user can write.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    create:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains: '/create'
+    action:
+        CommandLine|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd.exe'
+            - 'cmd /c'
+            - 'wscript'
+            - 'mshta'
+            - 'rundll32'
+            - '\Users\'
+            - '\Temp\'
+            - '\ProgramData\'
+    condition: create and action
+falsepositives:
+    - Software updates and administration scripts
+level: medium
+response: Read the action of the task, delete it, and keep the file it runs for analysis.

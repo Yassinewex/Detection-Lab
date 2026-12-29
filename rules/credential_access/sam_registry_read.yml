@@ -1,0 +1,45 @@
+title: Password database read in the registry
+id: dd2ebd73-c6e6-5a86-864a-3e82827916d4
+name: sam_registry_read
+status: test
+description: A program opens the SAM key, where Windows keeps the passwords of local accounts, or the key that decrypts it. Mimikatz and similar tools read it directly, without making a file.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1003.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID:
+            - 4656
+            - 4663
+        ObjectType: 'Key'
+        ObjectName|contains: '\REGISTRY\MACHINE\SAM\SAM\DOMAINS\Account\Users'
+    root_key:
+        EventID: 4656
+        ObjectType: 'Key'
+        ObjectName|endswith: '\REGISTRY\MACHINE\SAM'
+    boot_key:
+        EventID:
+            - 4656
+            - 4663
+        ObjectType: 'Key'
+        ObjectName|endswith:
+            - '\Control\Lsa\JD'
+            - '\Control\Lsa\Skew1'
+            - '\Control\Lsa\GBG'
+    filter_windows:
+        ProcessName|endswith:
+            - '\lsass.exe'
+            - '\services.exe'
+            - '\svchost.exe'
+            - '\mmc.exe'
+            - '\LogonUI.exe'
+    condition: (selection or root_key or boot_key) and not filter_windows
+falsepositives:
+    - Backup software
+level: high
+response: Isolate the computer. Change the passwords of its local accounts.

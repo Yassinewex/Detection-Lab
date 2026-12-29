@@ -1,0 +1,35 @@
+title: Firewall opened from the command line
+id: a8203f36-373d-50fb-b0c6-c16a02dec065
+name: firewall_opened
+status: test
+description: A command turned the Windows firewall off or opened a port.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.defense-impairment
+    - attack.t1686.003
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    netsh:
+        Image|endswith: '\netsh.exe'
+        CommandLine|contains: 'firewall'
+    open_port:
+        CommandLine|contains|all:
+            - ' add '
+            - 'allow'
+    open_port_old:
+        CommandLine|contains|all:
+            - 'firewall add'
+            - 'portopening'
+    turn_off:
+        CommandLine|contains:
+            - 'state off'
+            - 'opmode disable'
+            - 'opmode mode=disable'
+    condition: netsh and (1 of open_port* or turn_off)
+falsepositives:
+    - Installation of a server application
+level: medium
+response: Close the port and find the program that was waiting for connections on it.

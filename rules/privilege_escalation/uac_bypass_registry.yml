@@ -1,0 +1,26 @@
+title: Administrator prompt bypassed
+id: 246bbd52-8810-51ef-8ef8-6968281e3997
+name: uac_bypass_registry
+status: test
+description: A registry key read by a trusted Windows program was changed, so that it starts something else with administrator rights and no prompt.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.privilege-escalation
+    - attack.t1548.002
+logsource:
+    product: windows
+    category: registry_set
+detection:
+    selection:
+        TargetObject|contains:
+            - '\ms-settings\shell\open\command'
+            - '\mscfile\shell\open\command'
+            - '\exefile\shell\runas\command'
+            - '\Folder\shell\open\command'
+            - '\AppX82a6gwre4fdg3bt635tn5ctqjf8msdd2\Shell\open\command'
+    condition: selection
+falsepositives:
+    - None expected
+level: high
+response: Delete the key and look at the program named in its value.

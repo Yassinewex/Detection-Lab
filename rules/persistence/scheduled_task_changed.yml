@@ -1,0 +1,39 @@
+title: Scheduled task written with a command
+id: 069bc16d-7693-516c-ad27-af1afcec21e5
+name: scheduled_task_changed
+status: test
+description: A task that runs a command line was created or changed, on this computer or from another one. It also sees tasks made without schtasks.exe.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    created:
+        EventID: 4698
+        TaskContent|contains:
+            - 'powershell'
+            - 'cmd.exe'
+            - 'mshta'
+            - 'wscript'
+            - 'rundll32'
+            - '\Users\'
+            - '\ProgramData\'
+    changed:
+        EventID: 4702
+        TaskContentNew|contains:
+            - 'powershell'
+            - 'cmd.exe'
+            - 'mshta'
+            - 'wscript'
+            - '\Users\'
+            - '\ProgramData\'
+    condition: 1 of them
+falsepositives:
+    - Software updates and administration scripts
+level: medium
+response: Read the action of the task. Compare an existing Windows task with the same task on a healthy computer.

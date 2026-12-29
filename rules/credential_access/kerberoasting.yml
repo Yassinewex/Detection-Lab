@@ -1,0 +1,29 @@
+title: Service ticket requested with weak encryption
+id: e550c497-fb2a-5f2a-8303-f55052627520
+name: kerberoasting
+status: test
+description: An account asks for a Kerberos ticket encrypted with RC4 for a service account. The ticket can be attacked offline to find the password.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1558.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4769
+        TicketEncryptionType:
+            - '0x17'
+            - '0x18'
+        Status: '0x0'
+    filter_computers:
+        ServiceName|endswith: '$'
+    filter_kerberos:
+        ServiceName: krbtgt
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - Old software that only knows RC4
+level: medium
+response: Ask the user of the account. Give the service account a long random password and allow AES only.

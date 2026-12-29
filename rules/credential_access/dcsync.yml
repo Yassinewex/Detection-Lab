@@ -1,0 +1,29 @@
+title: Password data copied from the domain controller (DCSync)
+id: be437be2-9a6f-5cf1-9709-2939031b3a54
+name: dcsync
+status: test
+description: An account that is not a domain controller asks to copy the passwords of the domain.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.credential-access
+    - attack.t1003.006
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4662
+        Properties|contains:
+            - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+            - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+            - '89e95b76-444d-4c62-991a-0facbeda640c'
+    filter_domain_controllers:
+        SubjectUserName|endswith: '$'
+    filter_sync_account:
+        SubjectUserName|startswith: 'MSOL_'
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - A tool that synchronizes the directory with the cloud
+level: critical
+response: Treat the domain as compromised. Disable the account, isolate its computer and reset krbtgt twice.

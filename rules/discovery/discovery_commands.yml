@@ -1,0 +1,61 @@
+title: Command that asks for information about the computer
+id: 706a4ce5-b214-50fb-9923-74c1bb4c1c0c
+name: discovery_commands
+status: test
+description: One command such as whoami or ipconfig. Used by the rule below.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.discovery
+    - attack.t1033
+    - attack.t1082
+    - attack.t1016
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith:
+            - '\whoami.exe'
+            - '\systeminfo.exe'
+            - '\ipconfig.exe'
+            - '\net.exe'
+            - '\nltest.exe'
+            - '\arp.exe'
+            - '\netstat.exe'
+            - '\tasklist.exe'
+            - '\quser.exe'
+            - '\route.exe'
+            - '\nslookup.exe'
+    condition: selection
+falsepositives:
+    - Normal administration
+level: low
+response: None for a single command.
+---
+title: Several discovery commands in a row
+id: a93379f3-1248-575e-8e45-d6053bae9624
+name: discovery_commands_burst
+status: test
+description: Different commands about the user, the computer and the network, within two minutes. It is often the first thing an intruder does.
+author: Yassinewex
+date: 2026-12-29
+tags:
+    - attack.discovery
+    - attack.t1033
+    - attack.t1082
+    - attack.t1016
+correlation:
+    type: value_count
+    rules:
+        - discovery_commands
+    group-by:
+        - User
+    timespan: 2m
+    condition:
+        field: Image
+        gte: 5
+falsepositives:
+    - A support technician who looks for a problem
+level: medium
+response: Ask the user. If they did not type the commands, look at what started them.
