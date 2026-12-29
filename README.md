@@ -10,7 +10,7 @@
 ![Windows Server](https://img.shields.io/badge/Windows%20Server-2022%20%7C%202025-0078D4)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
 
-<img src="docs/images/chain.svg" alt="A phishing email becomes Sigma rules, Detection-Lab looks for them in the Windows events and sends alerts to the SOC" width="900">
+<img src="docs/images/chain.svg" alt="A phishing email gives a list of sites to Cloud-SOC and rules to Detection-Lab. Cloud-SOC reads the logs of Azure and of the Windows servers. Every project sends its alerts to the SOC" width="900">
 
 [Try it](#-try-it) · [Screenshots](#-screenshots) · [Results](#-results) · [Build the lab](#-build-the-lab) · [All the rules](docs/DETECTIONS.md) · [With my other projects](#-with-my-other-projects)
 
@@ -119,6 +119,7 @@ The simulations are short and readable, in [`lab/simulations`](lab/simulations).
 |---|---|
 | 🎣 [**Phishing-Analyzer**](https://github.com/Yassinewex/Phishing-Analyzer) | Reads a suspicious email and writes the rules to find who clicked |
 | 🔎 **Detection-Lab** | Runs these rules, and its own, on Windows events |
+| ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | Watches Azure and Microsoft 365 with Microsoft Sentinel, together with the servers of the office |
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives the alerts, for triage and investigation |
 | 🏢 [**Active Directory lab**](https://github.com/Yassinewex/Active-Directory-IIS-Lab) | The Windows network to protect |
 
