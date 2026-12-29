@@ -1,0 +1,72 @@
+# What each simulation imitates, and the rules that must see it.
+- id: security_log_cleared
+  title: Security log cleared
+  rules: [event_log_cleared]
+- id: ordinary_work
+  title: Ordinary work
+  rules: []
+- id: brute_force
+  title: Eight wrong passwords for one account
+  rules: [brute_force_burst]
+- id: password_spray
+  title: One wrong password on eight accounts
+  rules: [password_spray_burst]
+- id: new_administrator
+  title: New account that becomes administrator
+  rules: [new_local_account, added_to_administrators]
+- id: scheduled_task
+  title: Scheduled task that runs PowerShell
+  rules: [scheduled_task_script, scheduled_task_changed]
+- id: new_service
+  title: Service that runs a command
+  rules: [service_runs_command]
+- id: run_key
+  title: Script started at each sign-in
+  rules: [run_key]
+- id: logon_script
+  title: Script added to the user's sign-in
+  rules: [logon_script]
+- id: trusted_tool
+  title: InstallUtil runs an unknown file
+  rules: [trusted_tool_runs_file]
+- id: password_prompt
+  title: Script with a false sign-in window
+  rules: [fake_password_prompt]
+- id: saved_passwords
+  title: Saved passwords read by a script
+  rules: [saved_passwords_read]
+- id: encoded_powershell
+  title: PowerShell with a hidden command
+  rules: [encoded_powershell]
+- id: powershell_download
+  title: PowerShell runs code from the network
+  rules: [powershell_download]
+- id: windows_tool_download
+  title: File downloaded with certutil
+  rules: [download_with_windows_tool]
+- id: antivirus_exclusion
+  title: Folder hidden from the antivirus
+  rules: [defender_exclusion]
+- id: firewall_opened
+  title: Port opened in the firewall
+  rules: [firewall_opened]
+- id: logging_reduced
+  title: Part of the audit policy turned off
+  rules: [audit_policy_reduced]
+- id: log_cleared
+  title: Event log cleared
+  rules: [other_log_cleared]
+- id: backups_deleted
+  title: Windows backups deleted
+  rules: [backups_deleted]
+- id: discovery
+  title: Discovery commands in a row
+  rules: [discovery_commands_burst]
+- id: phishing_attachment
+  title: Bad attachment opened
+  rules: [document_or_script_starts_shell]
+  feed: file_event     # and the rule that Phishing-Analyzer makes from the email
+- id: phishing_link
+  title: Phishing link clicked
+  rules: []
+  feed: dns_query      # only a rule made by Phishing-Analyzer from the email can see it

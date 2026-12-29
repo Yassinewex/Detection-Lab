@@ -1,0 +1,173 @@
+# Attacks recorded by other people, from https://github.com/OTRF/Security-Datasets (MIT licence).
+# They were not made for these rules, so they are a fairer test than our own simulations.
+#
+# The first 40 were used to write the rules. The other 42 have a "first_try": the result on the day when the rules met
+# them for the first time (31 detected). The rules were then corrected with what these recordings taught.
+# For three of them, the list asked for two rules where one is enough. This was corrected after the first try.
+source: https://raw.githubusercontent.com/OTRF/Security-Datasets/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/
+recordings:
+- {file: credential_access/host/empire_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip, title: DCSync with Empire, rules: [dcsync],
+   sha256: fe1fcc96c0ff0cbae8fd4ffaadf85f51e28475441774f6fda3d963d4e2962800}
+- {file: credential_access/host/covenant_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip, title: DCSync with Covenant, rules: [dcsync],
+   sha256: ccbb0e91c03fa1d575b3bfccba59f3bba62479860bd9ee8b571a907333eb9082}
+- {file: credential_access/host/empire_mimikatz_logonpasswords.zip, title: Mimikatz reads passwords in memory, rules: [lsass_memory_access],
+   sha256: bb4c057b62d781be5426e011872ba1a15070c07afbb24848a14458f4b22b06fb}
+- {file: credential_access/host/empire_mimikatz_extract_keys.zip, title: Mimikatz reads Kerberos keys, rules: [password_library_loaded],
+   sha256: 5511f426c3712d811b629451b852d3de014ddf3e01465e5ae380f5672968692f}
+- {file: credential_access/host/psh_lsass_memory_dump_comsvcs.zip, title: LSASS memory saved with comsvcs, rules: [lsass_memory_access],
+   sha256: 0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae}
+- {file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip, title: LSASS memory saved with Task Manager, rules: [lsass_memory_access],
+   sha256: a7761e64c891162e949afebf367084a6dddd2f3dac7b91bce870fcf9f6206fba}
+- {file: credential_access/host/empire_shell_reg_dump_sam.zip, title: SAM saved with reg, rules: [password_database_copy],
+   sha256: 5a8ee19860f35da6d4bcadf15178a085b469086c461d3d873d0f4adedba41f0a}
+- {file: credential_access/host/cmd_sam_copy_esentutl.zip, title: SAM copied with esentutl, rules: [password_database_copy],
+   sha256: f7a71135778aeff605abcb88a14a076f0814ab5cb136d07103bdf13c45551b64}
+- {file: credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip, title: Domain database copied with ntdsutil, rules: [password_database_copy],
+   sha256: 4633882ab1e9eadd156b29a89a5a6e24b680ead1b11ee259fdbe0d19ddbf77cf}
+- {file: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip, title: Domain database copied from a shadow copy, rules: [password_database_copy],
+   sha256: aed847c1571ec3ef906f2b844d343bb3897eec4cf856b8f0939e934646348378}
+- {file: credential_access/host/empire_shell_rubeus_asktgt_ptt.zip, title: Rubeus asks for a ticket, rules: [kerberos_from_unusual_program],
+   sha256: a2ad97df3783fe2e911844111b3e4dabe0389502f52ea72525bb280b95e5394a}
+- {file: lateral_movement/host/purplesharp_ad_playbook_I.zip, title: PurpleSharp playbook against a domain, rules: [kerberoasting],
+   sha256: 2a2d80e7b8d8ee6821a1754118f3ab908b4bac84cf4ed3d018e281f631bd2870}
+- {file: execution/host/empire_launcher_vbs.zip, title: VBS file that starts Empire, rules: [document_or_script_starts_shell],
+   sha256: 812da270cf8cda6f1948fb6275410f15dc1794d0bd6b623c9c25b2518285019c}
+- {file: defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip, title: mshta runs VBScript, rules: [windows_tool_runs_remote_code],
+   sha256: f5f700bc986bbe73edcc209754b28a3e0ad38c56877f7fc5ed6fd04bc036d9f4}
+- {file: defense_evasion/host/cmd_mshta_javascript_getobject_sct.zip, title: mshta runs JavaScript, rules: [windows_tool_runs_remote_code],
+   sha256: 976a705690dcc296ba132b9cd594c004265911e9e40d402c879dd06eddbbc057}
+- {file: defense_evasion/host/empire_launcher_sct_regsvr32.zip, title: regsvr32 runs a remote script, rules: [windows_tool_runs_remote_code],
+   sha256: abeb5c52c75286386e5eb999d7423d738a624191f4a95fb62694b471a10b2dab}
+- {file: defense_evasion/host/wmic_remote_xsl_jscript.zip, title: wmic runs a remote style sheet, rules: [windows_tool_runs_remote_code],
+   sha256: f5766221059189dafc8b826abeecd46708bb8e5b21a480ecad6aa0a37f382320}
+- {file: defense_evasion/host/cmd_bitsadmin_download_psh_script.zip, title: Script downloaded with bitsadmin, rules: [download_with_windows_tool],
+   sha256: 8fb7bc9f3d82f672dc39a55e50006137aa540c4a9860acdcc5d08a4fd609b594}
+- {file: defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip, title: Firewall opened with netsh, rules: [firewall_opened],
+   sha256: 3d887b38c6a92892f950029f40114fe4598a798ad20453671dbe3d111b9ce4a2}
+- {file: defense_evasion/host/reg_disable_eventlog_service_startuptype_modification_via_registry.zip, title: Event log service disabled, rules: [logging_disabled],
+   sha256: d79d5a13fbb1e7957d748955a1be5c68294e58d322b76e41393d6987fe769656}
+- {file: defense_evasion/host/cmd_stop_event_logging_controlset_minint_key.zip, title: Logging stopped with the MiniNt key, rules: [logging_disabled],
+   sha256: 564715635a46a0eae5985e770e1ef01cf33aac170652aca3b8a388ea9eb27c23}
+- {file: defense_evasion/host/reg_cmd_process_commandline_logging_disabled.zip, title: Command line logging turned off, rules: [logging_disabled],
+   sha256: 59ba811e1d268916b8ef0b65d0cd8ae3ffde0bb59a680ae72d8740eb36cd9b67}
+- {file: defense_evasion/host/psh_mavinject_dll_notepad.zip, title: DLL injected with mavinject, rules: [code_injected],
+   sha256: 262680222316edb2dc0d7dca380dfe75191fb96779b8dacc8aac8a1d8bdc046b}
+- {file: defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip, title: DLL injected by Empire, rules: [code_injected],
+   sha256: 98071a478f57f2ca71530c4cb839f2054da0e6bd8b106caaa5d9518d1be0ccc8}
+- {file: defense_evasion/host/empire_psinject_PEinjection.zip, title: Program injected by Empire, rules: [code_injected],
+   sha256: ad6297ce8cfb908126e2ec1271d62f6cd8dcdac6006d7b6e5ecd377488b04df0}
+- {file: defense_evasion/host/covenant_lolbin_wuauclt_createremotethread.zip, title: Code injected with wuauclt, rules: [code_injected],
+   sha256: 56b6695152f4de18ed23afbbcab2402b03c1ffbbf7c5fd5f6f4e80ec621843ac}
+- {file: privilege_escalation/host/empire_uac_shellapi_fodhelper.zip, title: Administrator prompt bypassed with fodhelper, rules: [uac_bypass_registry],
+   sha256: b8cc7aae826f5e4aea3ea47b2b6db69b062c39201de8de9621d5081622d3c504}
+- {file: privilege_escalation/host/cmd_service_mod_fax.zip, title: Fax service changed, rules: [service_changed],
+   sha256: 4a40cb09c514f1a4c601588cbfa5c81e12a6f8a5ab92fd76bad846c1a4352447}
+- {file: persistence/host/empire_persistence_registry_modification_run_keys_elevated_user.zip, title: Run key written by Empire, rules: [run_key],
+   sha256: 2809354d679025859d723be3ceb1e2c9f9e5dde2ebec5bbea7c398e165a9b67d}
+- {file: persistence/host/empire_schtasks_creation_standard_user.zip, title: Scheduled task created by Empire, rules: [scheduled_task_script],
+   sha256: b073a18420c90394cd2b6ad7589c78d90eba32dc155ed04b12ac824a8fc591b4}
+- {file: lateral_movement/host/schtask_create.zip, title: Scheduled task on a remote computer, rules: [scheduled_task_script],
+   sha256: 74394c64b660d5b229936d00ea8b3ceb900126cd9e261f58fa2be766579ec5de}
+- {file: lateral_movement/host/covenant_wmi_remote_event_subscription_ActiveScriptEventConsumers.zip, title: Script hidden in WMI from another computer, rules: [wmi_subscription],
+   sha256: 6167815b2f1901a267d965335251dc035b211f2b6e0d2063903d764305b80415}
+- {file: lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip, title: Remote service in the style of PsExec, rules: [service_runs_command],
+   sha256: 8f40e7fc86bbbf31ebd50b3ba537cf0f4378392ae3e74de84bee00aeb0de1fa5}
+- {file: lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip, title: Remote service with smbexec, rules: [service_runs_command],
+   sha256: c0fc435c9ce0ecdc7cd57b4055977b949ac6b1cae9d7f4ce7aa0f0e5eae7d7f1}
+- {file: lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip, title: Remote command through WMI, rules: [remote_wmi_command],
+   sha256: 96f1dbd9c5b077c8951b6e1f43b7fe01a2620c649889262481f15139a1746d88}
+- {file: lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip, title: Remote MSBuild through WMI, rules: [remote_wmi_command],
+   sha256: edbc2fdd9e118da0999d7b941c78501cd4142e2afe9e794aed4349101fb59ca8}
+- {file: lateral_movement/host/covenant_psremoting_command.zip, title: Remote PowerShell session, rules: [remote_powershell],
+   sha256: 4a2e0f9688c87a90b17b608ff38fb2230ceb7305ea0368703dcfe53269e3f096}
+- {file: lateral_movement/host/empire_psremoting_stager.zip, title: Empire through remote PowerShell, rules: [remote_powershell],
+   sha256: 214355730c8cf903f4423c96aa7459fed7b74258e2a6766b794ba316e9d3a46e}
+- {file: discovery/host/empire_shell_net_localgroup_administrators.zip, title: List of administrators with net, rules: [discovery_commands_burst],
+   sha256: 7331af9e09f7cb457e7b5a44494e4b2612a810ae50254c6a2d996914d66fe663}
+- {file: discovery/host/cmd_seatbelt_group_user.zip, title: Seatbelt collects information, rules: [password_library_loaded],
+   sha256: d885d5c331641d24594869c62eaae563d1ff0c18a2d3c2ba71f48b10e663b1bc}
+# The exam: chosen, and the expected rule written down, before these files were ever opened.
+- {file: persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip, title: Run key written without administrator rights, rules: [run_key],
+   first_try: detected, sha256: 2965f791bcaf5e6ccfc4059985e81fd7e67ec87f17855b6c383edd1b03a19c36}
+- {file: persistence/host/empire_schtasks_creation_execution_elevated_user.zip, title: Scheduled task created and started by Empire, rules: [scheduled_task_script],
+   first_try: detected, sha256: 74662dc5c52f4ac2fc9dcb336bae7fb4e101217169c65adf5784b03015501d3b}
+- {file: persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip, title: Script hidden in WMI by Empire, rules: [wmi_subscription],
+   first_try: detected, sha256: a507f2edd768b592e6b3157e974fd0468965eee00407387d88356ecb8fd20fea}
+- {file: lateral_movement/host/covenant_sharpsc_create_dcerpc_smb_svcctl.zip, title: Service created on another computer with SharpSC, rules: [service_in_windows_folder],
+   first_try: missed, sha256: 77487bbd1fc7954adbc9ba07bfeeeb9d57192b0f0e0f54e1ee5a05c71a5be84a}
+- {file: lateral_movement/host/covenant_sharpwmi_create_dcerpc_wmi.zip, title: Remote command with SharpWMI, rules: [remote_wmi_command],
+   first_try: missed, sha256: 6ff5d99660a2ce3691d198e63398ea50d8112472c469c756eeb82b83440ce626}
+- {file: lateral_movement/host/covenant_psremoting_grunt.zip, title: Covenant through remote PowerShell, rules: [remote_powershell],
+   first_try: detected, sha256: 3a9b8dfaa1abf039279afc27b872e606bd4bed42f0a2de29254cce3d4126db76}
+- {file: lateral_movement/host/covenant_com_wsman_automation.zip, title: Remote command through WinRM automation, rules: [remote_wmi_command],
+   first_try: missed, sha256: 9b23288621db8a7548049bb2755da302b388b920e0a58310eca57a4746001060}
+- {file: defense_evasion/host/psh_mshta_html_application_execution.zip, title: mshta runs an application, rules: [windows_tool_runs_remote_code],
+   first_try: missed, sha256: f734cd8d2043da8f9f49d86bea7b5bf35a8c87445aa44975a107936a543ae840}
+- {file: defense_evasion/host/psh_hh_local_html_payload.zip, title: Help file that starts a command, rules: [document_or_script_starts_shell],
+   first_try: detected, sha256: c9967cde50a703fa3d139ca73520401bdb7c184930f7b4fb8305e9732167f764}
+- {file: defense_evasion/host/purplesharp_pe_injection_createremotethread.zip, title: Code injected by PurpleSharp, rules: [code_injected],
+   first_try: detected, sha256: d1cfff7404448fd9ac7558967837a9903bb474957949218c293c09fd56a5ca7a}
+- {file: defense_evasion/host/cmd_disable_eventlog_service_startuptype_modification_via_registry.zip, title: Event log service disabled from cmd, rules: [logging_disabled],
+   first_try: detected, sha256: 4312946d5bb0883e691da3b1130d4179b951a413278b450a75c05d56a2858a1a}
+- {file: defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip, title: Logging stopped with MiniNt from PowerShell, rules: [logging_stopped_minint],
+   first_try: missed, sha256: f7673e1dcf64557e782fa450dd072175767b2d1fa3388e25fabac881abc0821f}
+- {file: defense_evasion/host/reg_meterpreter_process_commandline_logging_disabled.zip, title: Command line logging turned off by Meterpreter, rules: [logging_disabled],
+   first_try: detected, sha256: 592e5214cf4b705051cbed79958a73ef50c9d5e9c71a8ebf84392265bc4cddd4}
+- {file: credential_access/host/empire_over_pth_patch_lsass.zip, title: Sign-in with a stolen password hash, rules: [lsass_memory_access],
+   first_try: detected, sha256: daee42bbd9f7c6265e5614ce468ec868a399ee03877456dd01ec34e3e06479e7}
+- {file: credential_access/host/empire_mimikatz_lsadump_patch.zip, title: Mimikatz dumps the accounts, rules: [lsass_memory_access],
+   first_try: detected, sha256: 552d5c8a3a41b8aae3118a855781b7a23cb497ebdc4afaa2127b46240356c132}
+- {file: credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip, title: Rubeus asks for a ticket in a new session, rules: [kerberos_from_unusual_program],
+   first_try: detected, sha256: 3ed7d6d93ccadac94b0022151aa76ab54070c0ff7b977f6642bb4ee2f34b13da}
+- {file: lateral_movement/host/empire_wmic_add_user_backdoor.zip, title: Hidden account created through WMI, rules: [new_local_account],
+   first_try: detected, sha256: 88502d9a8d90f17aa638d7331120d52e7295480ea5fc4a156463399181d1c6e1}
+- {file: lateral_movement/host/schtask_modification.zip, title: Scheduled task changed on a remote computer, rules: [scheduled_task_changed],
+   first_try: missed, sha256: 1ad310765981ea51714fad6d651032f54ae24780109135458ecd9ec9df0e70ce}
+- {file: credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip, title: 'LSASS copied with Dumpert', rules: [lsass_memory_access],
+   first_try: detected, sha256: a28dbf708685a80edfb0b3d2a00c9bf196dd394fc1d61a933878841f4872a7ed}
+- {file: credential_access/host/cmd_psexec_lsa_secrets_dump.zip, title: 'Saved secrets copied with PsExec', rules: [password_database_copy],
+   first_try: detected, sha256: c52e6145fefe37373a5274e2976ccf6d62e4d33e13c55dc1a2ce17f00506d1a6}
+- {file: credential_access/host/empire_mimikatz_lsadump_inject_protected_mode.zip, title: 'Mimikatz injects itself into LSASS', rules: [lsass_handle],
+   first_try: missed, sha256: d15780ac0bac50557955085ba6ec0a47e4432366422ef85b390766ac518883c4}
+- {file: credential_access/host/empire_mimikatz_sam_access.zip, title: 'Mimikatz reads the local accounts', rules: [sam_registry_read],
+   first_try: missed, sha256: 1ed87bd1286fa8f9e01489ff49e913065e4d1a1956174eb64687c1159648fcad}
+- {file: credential_access/host/empire_powerdump_sam_access.zip, title: 'PowerDump reads the local accounts', rules: [sam_registry_read],
+   first_try: missed, sha256: 44fdafcbd7393d71936a4b81838b99bea19bfe12b0c2abdf1cd62dda14e4ce09}
+- {file: credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip, title: 'Domain passwords copied from the disk with NinjaCopy', rules: [raw_disk_read],
+   first_try: detected, sha256: 89bf86818a94eb093c8cc22482ea768b2595a807e86f8d557a44ce4c71bbe8c1}
+- {file: credential_access/host/psh_input_capture_promptforcreds.zip, title: 'Script that asks for the password', rules: [password_window_loaded],
+   first_try: missed, sha256: 768e3c32e39f202788f371d98f71b85694d813198f474939ba3e3d1112ebc08e}
+- {file: credential_access/host/psh_windows_vault_web_credentials.zip, title: 'Browser passwords read from the vault', rules: [password_library_loaded],
+   first_try: missed, sha256: 09a374a4d434654025b844a721809ba7f6a21afa87e6d07a8168cb31e154228b}
+- {file: defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip, title: 'Audit policy changed with auditpol', rules: [audit_policy_reduced],
+   first_try: detected, sha256: 5eb1776e7e9f79060a87ed9efcce0eebbab7940f8f51db8b2d67368c64e2187d}
+- {file: defense_evasion/host/cmd_stop_event_logging_controlset001_minint_key.zip, title: 'Logging stopped with MiniNt from cmd', rules: [logging_stopped_minint],
+   first_try: detected, sha256: f88a69b334b026412cec371f6b49c35f4a58bb763fd33b9b843507a043e21573}
+- {file: defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip, title: 'Logging stopped with MiniNt, current control set', rules: [logging_stopped_minint],
+   first_try: detected, sha256: 88e1a3618f286d3ee41682dafaea28bd8932d8e053e648db0e016deef7457082}
+- {file: defense_evasion/host/reg_stop_event_logging_controlset001_minint_key.zip, title: 'Logging stopped with MiniNt from reg', rules: [logging_stopped_minint],
+   first_try: detected, sha256: 6d3d2f07cc048763d87f9eadc6f75f117ec5feb704ebcb2a5be8aa40f74d85ce}
+- {file: defense_evasion/host/reg_stop_event_logging_controlset_minint_key.zip, title: 'Logging stopped with MiniNt from reg, current control set', rules: [logging_stopped_minint],
+   first_try: detected, sha256: e741989173a43216843507b25f5e6dbb5993419208801526ea21b61ed22af259}
+- {file: defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip, title: 'Security log moved with wevtutil', rules: [audit_policy_reduced],
+   first_try: detected, sha256: 2ea34cf2d3526e30f9fe004fc4f53f8a04d8e6885e697d77c44102567279ac67}
+- {file: defense_evasion/host/covenant_installutil.zip, title: 'InstallUtil runs Covenant', rules: [trusted_tool_runs_file],
+   first_try: detected, sha256: 9be5698bd46e2869b34d0a6ef712725d1e611eb32d87d2d29f37c9e34872fabe}
+- {file: defense_evasion/host/empire_monologue_netntlm_downgrade.zip, title: 'NTLM weakened to steal a password', rules: [ntlm_weakened],
+   first_try: detected, sha256: 27d88aaccf5dbe2b917684eebe35afdfcc88953c70b27ee949e46204a23cda21}
+- {file: defense_evasion/host/psh_cmstp_execution_bypassuac.zip, title: 'CMSTP passes the administrator prompt', rules: [trusted_tool_runs_file],
+   first_try: detected, sha256: a653c698e8f779261ba0b3ac92bd604d4abe3a510cda8ab1f5ccdd421d013d4c}
+- {file: defense_evasion/host/psh_control_panel_execution.zip, title: 'Control panel runs a file', rules: [trusted_tool_runs_file],
+   first_try: detected, sha256: d0c6ab023cb7c9db716dce58f68658d7ab25e7c8ebaaa6fe851a2fa01c55555a}
+- {file: defense_evasion/host/psh_register_cimprovider_execute_dll.zip, title: 'Register-CimProvider loads a DLL', rules: [trusted_tool_runs_file],
+   first_try: detected, sha256: a92085e34164be8ffc504270a9b0c4979a73f4e5c8ee5f717adc8525eb0b0109}
+- {file: defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip, title: 'Event log service disabled from PowerShell', rules: [logging_disabled],
+   first_try: detected, sha256: aaf99c001735e37dcf64206d369114087f0bd239f9d5c477a44f6d0d4cbce85a}
+- {file: lateral_movement/host/covenant_dcom_executeexcel4macro_allowed.zip, title: 'Remote macro through Excel', rules: [office_started_remotely],
+   first_try: detected, sha256: 4dabf4be2b6103dadf27c29ad5734acf477003b3e1b1922e8e43871da7e0fdef}
+- {file: lateral_movement/host/covenant_dcom_registerxll.zip, title: 'Remote library through Excel', rules: [office_started_remotely],
+   first_try: detected, sha256: a18d37fe9d6d5f7cda35911070c94edbf8ab8876489780c6177d6294cab38b80}
+- {file: lateral_movement/host/empire_dcom_shellwindows_stager.zip, title: 'Empire through ShellWindows', rules: [encoded_powershell],
+   first_try: detected, sha256: 9ec1bcfffc46158565ad99a06b9a0a6bac97a152a513c32686be2084f54065c9}
+- {file: persistence/host/cmd_userinitmprlogonscript_batch.zip, title: 'Script added to the sign-in', rules: [logon_script],
+   first_try: detected, sha256: 53a01d6976b7567a2464628d850c51cc48b1a91a932cd2b0e110a510bcedf858}

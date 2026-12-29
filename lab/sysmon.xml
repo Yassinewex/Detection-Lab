@@ -1,0 +1,64 @@
+<Sysmon schemaversion="4.50">
+  <!-- Small configuration for the lab: it records what the rules need and little else. -->
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <EventFiltering>
+    <RuleGroup name="all processes" groupRelation="or">
+      <ProcessCreate onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="network connections of command lines, and Kerberos" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <DestinationPort condition="is">88</DestinationPort>
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">certutil.exe</Image>
+        <Image condition="end with">bitsadmin.exe</Image>
+        <Image condition="end with">mshta.exe</Image>
+        <Image condition="end with">wscript.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+    <RuleGroup name="libraries that read passwords" groupRelation="or">
+      <ImageLoad onmatch="include">
+        <ImageLoaded condition="end with">\vaultcli.dll</ImageLoaded>
+        <ImageLoaded condition="end with">\wincredui.dll</ImageLoaded>
+      </ImageLoad>
+    </RuleGroup>
+    <RuleGroup name="disk read without files" groupRelation="or">
+      <RawAccessRead onmatch="include">
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">pwsh.exe</Image>
+      </RawAccessRead>
+    </RuleGroup>
+    <RuleGroup name="threads started in another process" groupRelation="or">
+      <CreateRemoteThread onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="access to LSASS" groupRelation="or">
+      <ProcessAccess onmatch="include">
+        <TargetImage condition="end with">lsass.exe</TargetImage>
+      </ProcessAccess>
+    </RuleGroup>
+    <RuleGroup name="scripts written on disk" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\Downloads\</TargetFilename>
+        <TargetFilename condition="contains">\Startup\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+    <RuleGroup name="registry keys used to stay or to hide" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\shell\open\command</TargetObject>
+        <TargetObject condition="contains">\shell\runas\command</TargetObject>
+        <TargetObject condition="contains">\Services\EventLog\Start</TargetObject>
+        <TargetObject condition="contains">\Control\MiniNt</TargetObject>
+        <TargetObject condition="contains">ProcessCreationIncludeCmdLine_Enabled</TargetObject>
+        <TargetObject condition="end with">\Environment\UserInitMprLogonScript</TargetObject>
+        <TargetObject condition="contains">\Control\Lsa\LmCompatibilityLevel</TargetObject>
+        <TargetObject condition="contains">\Control\Lsa\MSV1_0\</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+    <RuleGroup name="WMI subscriptions" groupRelation="or">
+      <WmiEvent onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="names looked up" groupRelation="or">
+      <DnsQuery onmatch="exclude"/>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>
