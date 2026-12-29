@@ -1,0 +1,296 @@
+{
+ "name": "Detection-Lab",
+ "versions": {
+  "attack": "20",
+  "layer": "4.5",
+  "navigator": "5.1.0"
+ },
+ "domain": "enterprise-attack",
+ "description": "Techniques with at least one tested rule",
+ "techniques": [
+  {
+   "techniqueID": "T1003",
+   "score": 1,
+   "comment": "Password protection of the network weakened",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1003.001",
+   "score": 2,
+   "comment": "LSASS opened by an unknown program (Security log); Memory of LSASS read by another program",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1003.002",
+   "score": 2,
+   "comment": "Password database copied; Password database read in the registry",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1003.003",
+   "score": 2,
+   "comment": "Password database copied; Disk read directly by PowerShell",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1003.006",
+   "score": 1,
+   "comment": "Password data copied from the domain controller (DCSync)",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1006",
+   "score": 1,
+   "comment": "Disk read directly by PowerShell",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1016",
+   "score": 1,
+   "comment": "Several discovery commands in a row",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1021.003",
+   "score": 1,
+   "comment": "Excel or Word started by another program (DCOM)",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1021.006",
+   "score": 1,
+   "comment": "PowerShell session opened from another computer",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1027.010",
+   "score": 1,
+   "comment": "PowerShell with a hidden (encoded) command",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1033",
+   "score": 1,
+   "comment": "Several discovery commands in a row",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1037.001",
+   "score": 1,
+   "comment": "Script added to the user's sign-in",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1047",
+   "score": 1,
+   "comment": "Program started through WMI",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1053.005",
+   "score": 2,
+   "comment": "Scheduled task written with a command; Scheduled task that runs a script",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1055",
+   "score": 1,
+   "comment": "Code injected into another program",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1056.002",
+   "score": 2,
+   "comment": "Script asks for the user's password; PowerShell opens a password window",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1059.001",
+   "score": 2,
+   "comment": "PowerShell with a hidden (encoded) command; PowerShell downloads code and runs it",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1082",
+   "score": 1,
+   "comment": "Several discovery commands in a row",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1098.007",
+   "score": 1,
+   "comment": "Account added to the administrators",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1105",
+   "score": 2,
+   "comment": "File downloaded with a Windows tool; PowerShell downloads code and runs it",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1110.001",
+   "score": 1,
+   "comment": "Password guessing on one account",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1110.003",
+   "score": 1,
+   "comment": "Same address tries many accounts",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1127.001",
+   "score": 1,
+   "comment": "Trusted Windows tool runs an unknown file",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1136.001",
+   "score": 1,
+   "comment": "New local account",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1197",
+   "score": 1,
+   "comment": "File downloaded with a Windows tool",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1204.002",
+   "score": 1,
+   "comment": "Document or script file starts a command line",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1218.002",
+   "score": 1,
+   "comment": "Trusted Windows tool runs an unknown file",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1218.003",
+   "score": 1,
+   "comment": "Trusted Windows tool runs an unknown file",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1218.004",
+   "score": 1,
+   "comment": "Trusted Windows tool runs an unknown file",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1218.005",
+   "score": 1,
+   "comment": "Windows tool used to run outside code",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1218.010",
+   "score": 1,
+   "comment": "Windows tool used to run outside code",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1220",
+   "score": 1,
+   "comment": "Windows tool used to run outside code",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1490",
+   "score": 1,
+   "comment": "Windows backups deleted",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1543.003",
+   "score": 3,
+   "comment": "Existing service told to run something else; New service with a program copied into the Windows folder; New service that runs a command",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1546.003",
+   "score": 1,
+   "comment": "Hidden task in WMI",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1547.001",
+   "score": 1,
+   "comment": "Program started at each sign-in (Run key)",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1548.002",
+   "score": 1,
+   "comment": "Administrator prompt bypassed",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1550.003",
+   "score": 1,
+   "comment": "Kerberos traffic from an unusual program",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1555.004",
+   "score": 2,
+   "comment": "Unusual program opens the password vault; Saved passwords read by a script",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1558",
+   "score": 1,
+   "comment": "Kerberos traffic from an unusual program",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1558.003",
+   "score": 1,
+   "comment": "Service ticket requested with weak encryption",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1566.001",
+   "score": 1,
+   "comment": "Document or script file starts a command line",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1569.002",
+   "score": 2,
+   "comment": "New service with a program copied into the Windows folder; New service that runs a command",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1685",
+   "score": 1,
+   "comment": "Folder hidden from the antivirus",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1685.001",
+   "score": 3,
+   "comment": "Recording of events reduced; Event logging turned off; Event logging stopped with the MiniNt key",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1685.005",
+   "score": 2,
+   "comment": "Event log cleared; Event log cleared (other than Security)",
+   "color": "#2f81f7"
+  },
+  {
+   "techniqueID": "T1686.003",
+   "score": 1,
+   "comment": "Firewall opened from the command line",
+   "color": "#2f81f7"
+  }
+ ],
+ "hideDisabled": false,
+ "selectTechniquesAcrossTactics": true
+}

@@ -1,0 +1,117 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: Rules and code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest
+      - name: Rules, with the official ATT&CK list
+        run: python -m detectionlab check --attack
+      - name: PowerShell analysis
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force
+          $r = Invoke-ScriptAnalyzer -Path lab -Recurse -Severity Warning, Error
+          $r | Format-Table -AutoSize | Out-String -Width 200
+          if ($r) { exit 1 }
+
+  windows:
+    name: Attacks played on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Turn on the logs
+        shell: powershell
+        run: |
+          Invoke-WebRequest https://download.sysinternals.com/files/Sysmon.zip -OutFile $env:RUNNER_TEMP\sysmon.zip -UseBasicParsing
+          Expand-Archive $env:RUNNER_TEMP\sysmon.zip $env:RUNNER_TEMP\sysmon
+          .\lab\Enable-Telemetry.ps1 -LabMachine -SysmonPath $env:RUNNER_TEMP\sysmon\Sysmon64.exe
+      - name: Play the attacks
+        shell: powershell
+        run: .\lab\Invoke-Simulation.ps1 -LabMachine -IncludeLogClearing
+      - name: Save the events
+        shell: powershell
+        run: .\lab\Export-Events.ps1
+      - name: Every attack must be detected, ordinary work must stay quiet
+        run: python -m detectionlab detect events.json --run run.json --strict --report report.html
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            events.json
+            run.json
+            report.html
+
+  recorded:
+    name: Attacks recorded by others
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m detectionlab recorded --minimum 81 --json recorded.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: recorded
+          path: recorded.json
+
+  together:
+    name: Email, lab and SOC together
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Yassinewex/Phishing-Analyzer
+          path: phishing-analyzer
+      - uses: actions/checkout@v7
+        with:
+          repository: Yassinewex/SOC
+          path: soc
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt -r phishing-analyzer/requirements.txt -r soc/requirements.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows-2022
+          path: played
+      - run: python tests/together.py phishing-analyzer soc played/events.json played/run.json
