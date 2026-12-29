@@ -1,0 +1,5 @@
+pysigma>=2.5,<3
+pysigma-backend-splunk>=3.3,<4
+pysigma-backend-elasticsearch>=2.3,<3
+pysigma-pipeline-sysmon>=3.1,<4
+PyYAML>=6,<7
