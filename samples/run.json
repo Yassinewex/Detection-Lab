@@ -1,0 +1,144 @@
+{
+    "system":  "Microsoft Windows Server 2022 Datacenter",
+    "build":  "10.0.20348.0",
+    "steps":  [
+                  {
+                      "id":  "security_log_cleared",
+                      "start":  "2026-12-29T21:06:43.243Z",
+                      "end":  "2026-12-29T21:06:46.290Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "ordinary_work",
+                      "start":  "2026-12-29T21:06:46.290Z",
+                      "end":  "2026-12-29T21:06:51.044Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "antivirus_exclusion",
+                      "start":  "2026-12-29T21:06:51.044Z",
+                      "end":  "2026-12-29T21:06:55.627Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "backups_deleted",
+                      "start":  "2026-12-29T21:06:55.627Z",
+                      "end":  "2026-12-29T21:06:58.658Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "brute_force",
+                      "start":  "2026-12-29T21:06:58.658Z",
+                      "end":  "2026-12-29T21:07:01.886Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "discovery",
+                      "start":  "2026-12-29T21:07:01.886Z",
+                      "end":  "2026-12-29T21:07:07.476Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "encoded_powershell",
+                      "start":  "2026-12-29T21:07:07.476Z",
+                      "end":  "2026-12-29T21:07:10.825Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "firewall_opened",
+                      "start":  "2026-12-29T21:07:10.825Z",
+                      "end":  "2026-12-29T21:07:13.970Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "log_cleared",
+                      "start":  "2026-12-29T21:07:13.970Z",
+                      "end":  "2026-12-29T21:07:17.076Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "logging_reduced",
+                      "start":  "2026-12-29T21:07:17.076Z",
+                      "end":  "2026-12-29T21:07:20.159Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "logon_script",
+                      "start":  "2026-12-29T21:07:20.159Z",
+                      "end":  "2026-12-29T21:07:23.163Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "new_administrator",
+                      "start":  "2026-12-29T21:07:23.163Z",
+                      "end":  "2026-12-29T21:07:26.523Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "new_service",
+                      "start":  "2026-12-29T21:07:26.524Z",
+                      "end":  "2026-12-29T21:07:29.541Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "password_prompt",
+                      "start":  "2026-12-29T21:07:29.541Z",
+                      "end":  "2026-12-29T21:07:32.804Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "password_spray",
+                      "start":  "2026-12-29T21:07:32.804Z",
+                      "end":  "2026-12-29T21:07:35.963Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "phishing_attachment",
+                      "start":  "2026-12-29T21:07:35.963Z",
+                      "end":  "2026-12-29T21:07:41.589Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "phishing_link",
+                      "start":  "2026-12-29T21:07:41.589Z",
+                      "end":  "2026-12-29T21:07:44.973Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "powershell_download",
+                      "start":  "2026-12-29T21:07:44.973Z",
+                      "end":  "2026-12-29T21:07:53.726Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "run_key",
+                      "start":  "2026-12-29T21:07:53.726Z",
+                      "end":  "2026-12-29T21:07:56.731Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "saved_passwords",
+                      "start":  "2026-12-29T21:07:56.731Z",
+                      "end":  "2026-12-29T21:08:00.576Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "scheduled_task",
+                      "start":  "2026-12-29T21:08:00.576Z",
+                      "end":  "2026-12-29T21:08:03.638Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "trusted_tool",
+                      "start":  "2026-12-29T21:08:03.638Z",
+                      "end":  "2026-12-29T21:08:06.698Z",
+                      "error":  null
+                  },
+                  {
+                      "id":  "windows_tool_download",
+                      "start":  "2026-12-29T21:08:06.698Z",
+                      "end":  "2026-12-29T21:08:13.882Z",
+                      "error":  null
+                  }
+              ]
+}
