@@ -123,6 +123,7 @@ The simulations are short and readable, in [`lab/simulations`](lab/simulations).
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives the alerts, for triage and investigation |
 | 🎯 [**Red-Team-Lab**](https://github.com/Yassinewex/Red-Team-Lab) | Attacks a lab Active Directory and measures how many of these rules catch it |
 | 🔒 [**Cloud-Guard**](https://github.com/Yassinewex/Cloud-Guard) | Finds cloud misconfigurations and fixes them before an attack (CSPM) |
+| 🔐 [**DevSecOps-Pipeline**](https://github.com/Yassinewex/DevSecOps-Pipeline) | Catches insecure code and dependencies before release (DevSecOps) |
 | 🏢 [**Active Directory lab**](https://github.com/Yassinewex/Active-Directory-IIS-Lab) | The Windows network to protect |
 
 **From the email to the click.** Put both projects in the same folder, then:
