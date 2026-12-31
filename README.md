@@ -121,6 +121,7 @@ The simulations are short and readable, in [`lab/simulations`](lab/simulations).
 | 🔎 **Detection-Lab** | Runs these rules, and its own, on Windows events |
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | Watches Azure and Microsoft 365 with Microsoft Sentinel, together with the servers of the office |
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives the alerts, for triage and investigation |
+| 🎯 [**Red-Team-Lab**](https://github.com/Yassinewex/Red-Team-Lab) | Attacks a lab Active Directory and measures how many of these rules catch it |
 | 🏢 [**Active Directory lab**](https://github.com/Yassinewex/Active-Directory-IIS-Lab) | The Windows network to protect |
 
 **From the email to the click.** Put both projects in the same folder, then:
